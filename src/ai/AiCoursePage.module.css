@@ -185,6 +185,11 @@
   background: #fff;
 }
 
+/* 인사동 has no DAY tabs, so the sheet takes the gap the tab row would have. */
+.sheetNoTabs {
+  margin-top: 18px;
+}
+
 .sheetSquareLeft {
   border-top-left-radius: 0;
 }

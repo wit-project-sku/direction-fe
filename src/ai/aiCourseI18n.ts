@@ -291,10 +291,73 @@ export const START_PLACE: Record<number, LangText> = {
   },
 };
 
+/**
+ * The 인사동 kiosks (the QR's `k` is the kiosk number: W001 → 1 …). Their courses
+ * walk from the kiosk, so DAY 1's plate names it. Names follow kiosk-app's
+ * `kioskLocations` (ko) and the Transport_MapContent_3 sheet row (the rest).
+ */
+export const INSADONG_START_PLACE: Record<number, LangText> = {
+  1: {
+    ko: '북인사마당', en: 'Buk-Insa Yard', ja: '北仁寺広場', zh: '北仁寺庭院',
+    vi: 'Sân Bukinsadong', th: 'ลานบุกอินซาดง', ru: 'Двор Бук-Инса', id: 'Bukinsadong Madang',
+  },
+  2: {
+    ko: '인사동쉼터', en: 'Naminsa Rest Area', ja: '南仁寺休憩所', zh: '南仁寺休息区',
+    vi: 'Khu nghỉ chân Insadong', th: 'ที่พักอินซาดง', ru: 'Зона отдыха Наминса', id: 'Area Istirahat Insadong',
+  },
+  3: {
+    ko: '남인사마당', en: 'Naminsa Plaza', ja: '南仁寺広場', zh: '南仁寺广场',
+    vi: 'Quảng trường Naminsadong', th: 'ลานกว้างนัมอินซาดง', ru: 'Площадь Наминса', id: 'Naminsadong Plaza',
+  },
+};
+
+/** Kiosks 1–5 are the 인사동 family; 6–8 are 제주 (and the phone's default, 6). */
+export const isInsadongKiosk = (kiosk: number): boolean => kiosk >= 1 && kiosk < 6;
+
 /** Korean reads "제주국제공항(Jeju International Airport)", as the kiosk plate does. */
 export function startPlaceLabel(kiosk: number, lang: Lang): string {
-  const names = START_PLACE[kiosk] ?? START_PLACE[6]!;
-  return lang === 'ko' ? `${names.ko}(${names.en})` : pick(names, lang);
+  const names = (isInsadongKiosk(kiosk) ? INSADONG_START_PLACE[kiosk] : START_PLACE[kiosk]) ?? START_PLACE[6]!;
+  return lang === 'ko' && !isInsadongKiosk(kiosk) ? `${names.ko}(${names.en})` : pick(names, lang);
+}
+
+/**
+ * 인사동 summary bar — 총 소요시간 · 이동거리 · 방문 인원 · 일정 (kiosk-app
+ * InsadongAiCourseResult). `total` / `distance` reuse STAT_LABEL.
+ */
+export const INSA_STAT_LABEL: Record<'visitors' | 'schedule', LangText> = {
+  visitors: {
+    ko: '방문 인원', en: 'Number of Visitors', ja: '訪問人数', zh: '访问人数',
+    vi: 'Số người', th: 'จำนวนผู้เยี่ยมชม', ru: 'Число гостей', id: 'Jumlah pengunjung',
+  },
+  schedule: {
+    ko: '일정', en: 'Schedule', ja: '日程', zh: '行程',
+    vi: 'Lịch trình', th: 'กำหนดการ', ru: 'Время', id: 'Jadwal',
+  },
+};
+
+/** The builder's 체류 기간 chips, by the QR's slot (`s`: 0 · 2 · 4 · 6). */
+export const INSA_STAY_SLOT: Record<string, LangText> = {
+  '0': { ko: '0 ~ 2시간', en: '0 ~ 2 hours', ja: '0〜2時間', zh: '0~2小时', vi: '0 ~ 2 giờ', th: '0 ~ 2 ชั่วโมง', ru: '0 ~ 2 часа', id: '0 ~ 2 jam' },
+  '2': { ko: '2 ~ 4시간', en: '2 ~ 4 hours', ja: '2〜4時間', zh: '2~4小时', vi: '2 ~ 4 giờ', th: '2 ~ 4 ชั่วโมง', ru: '2 ~ 4 часа', id: '2 ~ 4 jam' },
+  '4': { ko: '4 ~ 6시간', en: '4 ~ 6 hours', ja: '4〜6時間', zh: '4~6小时', vi: '4 ~ 6 giờ', th: '4 ~ 6 ชั่วโมง', ru: '4 ~ 6 часов', id: '4 ~ 6 jam' },
+  '6': { ko: '6시간 ~', en: '6 hours ~', ja: '6時間〜', zh: '6小时以上', vi: 'Từ 6 giờ', th: '6 ชั่วโมงขึ้นไป', ru: 'От 6 часов', id: '6 jam ke atas' },
+};
+
+/** The 인원 chip the 인사동 builder shows: 5~9 and 10+ are ranges, not a count. */
+export function insaPartyLabel(party: number, lang: Lang): string {
+  if (party >= 10) {
+    return pick(
+      { ko: '10명~', en: '10+ pax', ja: '10人~', zh: '10人~', vi: '10 người~', th: '10 คน~', ru: '10+ чел.', id: '10 orang~' },
+      lang,
+    );
+  }
+  if (party >= 5) {
+    return pick(
+      { ko: '5 ~ 9명', en: '5~9 pax', ja: '5~9人', zh: '5~9人', vi: '5~9 người', th: '5~9 คน', ru: '5~9 чел.', id: '5~9 orang' },
+      lang,
+    );
+  }
+  return partyLabel(party, lang);
 }
 
 /** The stop detail's own copy. */
@@ -353,8 +416,17 @@ export const DETAIL_COPY = {
   },
 } satisfies Record<string, LangText>;
 
-/** "1일차 · 2번째 장소" */
-export function stopPositionLabel(day: number, order: number, lang: Lang): string {
+/** "1일차 · 2번째 장소" — or just "2번째 장소" on a one-day (인사동) course. */
+export function stopPositionLabel(day: number, order: number, lang: Lang, withDay = true): string {
+  if (!withDay) {
+    return pick(
+      {
+        ko: `${order}번째 장소`, en: `Stop ${order}`, ja: `${order}番目の場所`, zh: `第${order}站`,
+        vi: `Điểm ${order}`, th: `จุดที่ ${order}`, ru: `Остановка ${order}`, id: `Tempat ${order}`,
+      },
+      lang,
+    );
+  }
   return pick(
     {
       ko: `${day}일차 · ${order}번째 장소`, en: `Day ${day} · Stop ${order}`,

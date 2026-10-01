@@ -56,6 +56,11 @@ export interface AiCourseDay {
 
 export interface AiCourse {
   lang: Lang;
+  /**
+   * 인사동 course (the QR's kiosk is 1–5): one walking day from the kiosk, so no
+   * DAY tabs, no "- 1일차" on the title and no 1일차 on a stop.
+   */
+  insa: boolean;
   /** The QR's 이동수단 code — picks the Google Maps travel mode. */
   transport: string;
   /** `#자연 #유산 #힐링` */
@@ -100,6 +105,7 @@ function sampleSpot(day: number, order: number, legTime = '', legKm = ''): AiCou
 export function demoCourse(): AiCourse {
   return {
     lang: 'ko',
+    insa: false,
     transport: 'CAR',
     hashtags: '#취향 #맞춤 #내맘대로',
     summary: [

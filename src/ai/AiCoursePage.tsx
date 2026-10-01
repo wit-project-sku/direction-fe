@@ -167,11 +167,14 @@ function CourseView({
 }): ReactElement {
   const { days, lang } = course;
   const day = days[dayIndex]!;
+  /* 인사동 is one walking day: no DAY tab to hang the sheet's corner on. */
+  const showTabs = !course.insa;
   const sheetClass = [
     styles.sheet,
     // The open tab carries the corner on its own side, so the sheet gives it up.
-    dayIndex === 0 ? styles.sheetSquareLeft : '',
-    dayIndex === days.length - 1 ? styles.sheetSquareRight : '',
+    showTabs && dayIndex === 0 ? styles.sheetSquareLeft : '',
+    showTabs && dayIndex === days.length - 1 ? styles.sheetSquareRight : '',
+    showTabs ? '' : styles.sheetNoTabs,
   ]
     .filter(Boolean)
     .join(' ');
@@ -205,20 +208,22 @@ function CourseView({
         </div>
       ) : null}
 
-      <div className={styles.tabs} role="tablist" aria-label="DAY">
-        {days.map((d, i) => (
-          <button
-            key={d.day}
-            type="button"
-            role="tab"
-            aria-selected={i === dayIndex}
-            className={i === dayIndex ? `${styles.tab} ${styles.tabOn}` : styles.tab}
-            onClick={() => onDay(i)}
-          >
-            {d.label}
-          </button>
-        ))}
-      </div>
+      {showTabs ? (
+        <div className={styles.tabs} role="tablist" aria-label="DAY">
+          {days.map((d, i) => (
+            <button
+              key={d.day}
+              type="button"
+              role="tab"
+              aria-selected={i === dayIndex}
+              className={i === dayIndex ? `${styles.tab} ${styles.tabOn}` : styles.tab}
+              onClick={() => onDay(i)}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <div className={sheetClass}>
         {/* Only DAY 1 sets off from the kiosk; later days start at the last stop. */}

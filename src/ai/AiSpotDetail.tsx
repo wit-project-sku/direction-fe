@@ -48,7 +48,7 @@ export function AiSpotDetail({ course, spot, onBack, onOpen }: Props): ReactElem
           </button>
         </div>
 
-        <p className={styles.position}>{stopPositionLabel(spot.day, spot.order, lang)}</p>
+        <p className={styles.position}>{stopPositionLabel(spot.day, spot.order, lang, !course.insa)}</p>
         <div className={styles.titleRow}>
           <h1 className={styles.name}>{spot.name}</h1>
           {spot.category ? <span className={styles.category}>{spot.category}</span> : null}
