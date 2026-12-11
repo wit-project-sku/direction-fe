@@ -49,11 +49,15 @@ export const PARTY: Record<Lang, readonly string[]> = {
   id: ['1 orang', '2 orang', '3–4 orang', '5+ orang'],
 };
 
-/** The site under the LOTTE mark, by kiosk number. */
+/**
+ * The site under the LOTTE mark, by kiosk number — the digits of the kiosk's own
+ * code (W012 → 12), which is what kiosk-app's lotteCourseLink sends as `k`.
+ */
 export const SITES: Record<number, { ko: string; en: string }> = {
-  11: { ko: '롯데월드몰', en: 'LOTTE WORLD MALL' },
-  12: { ko: '롯데백화점 청량리점', en: 'LOTTE CHEONGNYANGNI' },
-  13: { ko: '롯데백화점 건대스타시티점', en: 'LOTTE STAR CITY' },
+  12: { ko: '롯데월드몰', en: 'LOTTE WORLD MALL' },
+  13: { ko: '롯데백화점 청량리점', en: 'LOTTE CHEONGNYANGNI' },
+  14: { ko: '롯데백화점 건대스타시티점', en: 'LOTTE STAR CITY' },
+  15: { ko: '롯데시네마 홍대입구점', en: 'LOTTE CINEMA HONGDAE' },
 };
 
 export const say = (row: Row, lang: Lang, vars: Record<string, string | number> = {}): string =>

@@ -2,11 +2,11 @@
  * `/lotte` — the 롯데 '뭐하지' 영화 전후 코스, carried by the kiosk QR (kiosk-app
  * `src/layouts/lotte/lotteCourseLink.ts` builds it; keep the two in step).
  *
- *   /lotte?k=11&w=x&p=1&m=<movie>&r=122&s=1915&h=6&t=1730&f=1F.5F&ew=4
+ *   /lotte?k=12&w=x&p=1&m=<movie>&r=122&s=1915&h=6&t=1730&f=1F.5F&ew=4
  *         &x=5665.1735.40.3.B1.2200_5702.1820.25.2.2F.2130
  *         [&l=en] [&n1=<name>]
  *
- *   k   kiosk 11 월드몰 · 12 청량리 · 13 건대스타시티
+ *   k   kiosk 12 월드몰 · 13 청량리 · 14 건대스타시티 · 15 홍대입구 (W012 → 12)
  *   l   language (ko when absent)
  *   w   b 상영 전 · a 상영 후 · x 둘 다
  *   p   party 0 혼자 · 1 2명 · 2 3~4명 · 3 5명 이상
@@ -141,7 +141,7 @@ export async function loadLotteCourse(search: string): Promise<LotteCourse | nul
 export function demoLotteCourse(): LotteCourse {
   return {
     lang: 'ko',
-    kiosk: 11,
+    kiosk: 12,
     when: 'both',
     party: 1,
     movie: '예시 영화',
