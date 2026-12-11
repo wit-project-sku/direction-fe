@@ -8,7 +8,7 @@ export default defineConfig({
     // Browser → api-v3 is CORS-blocked; proxy same-origin /api in dev.
     proxy: {
       '/api': {
-        target: 'https://api-stage-v3.witteria.com',
+        target: 'https://api-stage-v3.witmarket.net',
         changeOrigin: true,
         secure: true,
       },
