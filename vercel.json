@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/shops/:path*",
-      "destination": "https://api-stage-v3.witteria.com/api/shops/:path*"
+      "destination": "https://api-v3.witmarket.net/api/shops/:path*"
     },
     {
       "source": "/((?!api/).*)",
