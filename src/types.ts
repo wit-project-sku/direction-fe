@@ -1,4 +1,6 @@
 /** Display-ready detail payload — already localized by the kiosk. */
+import type { FloorGuide, IndoorRoute } from './lotte/lotteIndoor';
+
 export type Lang = 'ko' | 'en' | 'ja' | 'zh' | 'vi' | 'th' | 'ru' | 'id';
 
 export interface ShopTransitLeg {
@@ -61,4 +63,8 @@ export interface DetailPayload {
   showFerry?: boolean;
   ferryModeLabel?: string;
   route?: ShopRoute | null;
+  /** 롯데 건물 안 길안내 — read off the QR (k · ib · if · it · iv · fv · tv · ic). */
+  indoor?: IndoorRoute | null;
+  /** The building's plans for `indoor`; null when they could not be loaded. */
+  floorGuide?: FloorGuide | null;
 }

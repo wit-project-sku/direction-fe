@@ -1,5 +1,6 @@
 import type { DetailPayload, ShopRoute, ShopTransitLeg } from './types';
 import { fetchShopById, fetchShopRoute, parseLang, shopToDetailFields } from './shopApi';
+import { fetchFloorGuide, parseIndoorRoute } from './lotte/lotteIndoor';
 
 /**
  * Compact `r` query from kiosk (ASCII). Mirror of encodeRouteParam.
@@ -76,7 +77,10 @@ export function parseRouteParam(raw: string | null): ShopRoute | null {
   };
 }
 
-/** `?shopdirection&id=&lang=&from=&r=` → shop API + optional shop-route enrichment. */
+/**
+ * `?shopdirection&id=&lang=&from=&r=` → shop API + optional shop-route enrichment.
+ * With the 롯데 indoor params (`ib` · `if` · `it` · `iv` …, see lotte/lotteIndoor.ts) → shop API + floor-guide.
+ */
 export async function loadDetailFromLocation(
   loc: Location = window.location,
 ): Promise<DetailPayload | null> {
@@ -93,8 +97,20 @@ export async function loadDetailFromLocation(
   const showShuttle = q.get('s') === '1' ? true : undefined;
   const showFerry = q.get('f') === '1' ? true : undefined;
   const ferryModeLabel = q.get('fl')?.trim() || undefined;
+  // 롯데 건물 안 길안내 rides in the QR; null for every other kiosk's link.
+  const indoor = parseIndoorRoute(q);
 
   try {
+    if (indoor) {
+      // A shop inside the 롯데 building: the way is the QR's and the plans are the floor-guide's.
+      // No outdoor route is drawn for it, so the shop-route calls are skipped.
+      const [shop, floorGuide] = await Promise.all([
+        fetchShopById(id),
+        fetchFloorGuide(indoor.kiosk, indoor.building),
+      ]);
+      return { v: 1, lang, from, ...shopToDetailFields(shop, lang), indoor, floorGuide };
+    }
+
     const shop = await fetchShopById(id);
     const fields = shopToDetailFields(shop, lang);
     const detailRoute =
