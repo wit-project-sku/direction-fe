@@ -6,6 +6,10 @@
       "destination": "https://api-v3.witmarket.net/api/shops/:path*"
     },
     {
+      "source": "/api/lotte/:path*",
+      "destination": "https://api-v3.witmarket.net/api/lotte/:path*"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
