@@ -20,7 +20,7 @@ export default defineConfig({
         secure: true,
       },
       '/api': {
-        target: 'https://api-stage-v3.witteria.com',
+        target: 'https://api-stage-v3.witmarket.net',
         changeOrigin: true,
         secure: true,
       },

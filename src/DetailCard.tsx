@@ -1,6 +1,7 @@
 import { forwardRef, type ReactElement } from 'react';
 import type { DetailPayload } from './types';
 import { Directions } from './Directions';
+import { LotteIndoorDirections } from './lotte/LotteIndoorDirections';
 import styles from './DetailCard.module.css';
 
 interface Props {
@@ -88,7 +89,17 @@ export const DetailCard = forwardRef<HTMLElement, Props>(function DetailCard(
         </>
       ) : null}
 
-      {showDirections ? (
+      {payload.indoor ? (
+        <>
+          <div className={styles.divider} />
+          <LotteIndoorDirections
+            indoor={payload.indoor}
+            guide={payload.floorGuide ?? null}
+            shopName={payload.name}
+            lang={payload.lang}
+          />
+        </>
+      ) : showDirections ? (
         <>
           <div className={styles.divider} />
           <div className={styles.airportDirections}>
