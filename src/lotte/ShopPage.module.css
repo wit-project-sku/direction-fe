@@ -1,0 +1,364 @@
+/* 롯데 매장 상세 on a phone — the kiosk's LotteDetail + LotteIndoorDirections, one column. */
+
+.card {
+  margin: 14px 16px 0;
+  padding: 16px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(42, 35, 32, 0.06);
+}
+
+.card:first-of-type {
+  margin-top: -10px;
+}
+
+.photos {
+  display: flex;
+  gap: 8px;
+  margin: -4px -4px 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.photos::-webkit-scrollbar {
+  display: none;
+}
+
+.photos img {
+  flex: none;
+  width: 82%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--cream);
+  scroll-snap-align: start;
+}
+
+.photos img:only-child {
+  width: 100%;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.facts {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.facts a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--tint);
+  text-underline-offset: 3px;
+}
+
+.factIcon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--red);
+}
+
+.factIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.link {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.text {
+  margin: 16px 0 0;
+  color: #4a413c;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.tags {
+  margin: 10px 0 0;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ── 건물 안 길안내 ── */
+
+.wayTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.wayLine {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px 12px 0 0;
+  background: var(--tint);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.modeTime {
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 14px 12px 4px;
+  border-radius: 0 0 12px 12px;
+  background: var(--rose);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+/* The line down to the next stop. */
+.step::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  bottom: 0;
+  border-left: 2px solid var(--red);
+}
+
+.stepDashed::before {
+  border-left-style: dashed;
+}
+
+.stepLast::before {
+  display: none;
+}
+
+.stepDot {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin: 3px 0 0 2px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.stepDotHollow {
+  background: #fff;
+  border: 3px solid var(--red);
+}
+
+.stepName {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.stepDest {
+  color: var(--red);
+}
+
+.stepMeta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.foot {
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.plans {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.plan {
+  margin: 0;
+}
+
+.planCaption {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.planScroll {
+  /* Room for a 현위치 pin or a name tag at the plan's edge. */
+  padding: 22px 8px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fbfaf8;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.planScrollZoomed {
+  max-height: 70vh;
+  overflow: auto;
+  cursor: zoom-out;
+  -webkit-overflow-scrolling: touch;
+}
+
+.planBox {
+  position: relative;
+  width: 100%;
+}
+
+.planImg,
+.planMarks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.planImg {
+  object-fit: fill;
+}
+
+.cell {
+  fill: rgba(218, 41, 28, 0.55);
+  stroke: #da291c;
+  stroke-width: 4;
+}
+
+.via {
+  fill: rgba(218, 41, 28, 0.12);
+  stroke: #da291c;
+}
+
+.cellName {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 4px));
+  max-width: 60%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.here {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.hereDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 4px rgba(42, 35, 32, 0.25);
+}
+
+.hereLabel {
+  margin-top: 3px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.zoom {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}

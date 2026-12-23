@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/api/lotte/shops/:path*",
+      "destination": "https://api-stage-v3.witmarket.net/api/shops/:path*"
+    },
+    {
+      "source": "/api/lotte/floor-guide",
+      "destination": "https://api-stage-v3.witmarket.net/api/lotte/floor-guide"
+    },
+    {
       "source": "/api/shops/:path*",
       "destination": "https://api-v3.witmarket.net/api/shops/:path*"
     },

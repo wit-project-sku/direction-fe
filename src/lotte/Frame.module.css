@@ -1,0 +1,83 @@
+/* The 롯데 kiosk palette (LotteCourseResult · lotteUi): red, ink, muted, cream, rose. Scoped here so
+   the 제주 pages beside it keep their own. */
+.page {
+  --red: #da291c;
+  --ink: #2a2320;
+  --muted: #7a716b;
+  --cream: #f2ede6;
+  --rose: #fff4f3;
+  --tint: #f6e3e0;
+  --line: #e7e0d8;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--cream);
+}
+
+.bar {
+  background: var(--red);
+  color: #fff;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px 22px;
+}
+
+.barInner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  cursor: pointer;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+}
+
+.site {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.88;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  max-width: 560px;
+  margin: 12px auto 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 0 calc(env(safe-area-inset-bottom) + 32px);
+}
+
+.status {
+  margin: 28px 20px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
